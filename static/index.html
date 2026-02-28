@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Translator</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <h1>Audio Translator</h1>
+        <p class="subtitle">Translate speech while keeping tone and voice character.</p>
+
+        <form id="translate-form" class="form">
+          <label for="audio-file">Audio file (mp3, wav, m4a, max 25MB)</label>
+          <input id="audio-file" name="audio_file" type="file" accept=".mp3,.wav,.m4a,audio/*" required />
+
+          <label for="target-language">Target language</label>
+          <select id="target-language" name="target_language" required>
+            <option value="Spanish">Spanish</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Portuguese">Portuguese</option>
+            <option value="Italian">Italian</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Korean">Korean</option>
+            <option value="Chinese (Mandarin)">Chinese (Mandarin)</option>
+            <option value="Arabic">Arabic</option>
+            <option value="Hindi">Hindi</option>
+          </select>
+
+          <button id="submit-btn" type="submit">Translate</button>
+        </form>
+
+        <div id="loading" class="loading hidden" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Processing audio...</span>
+        </div>
+
+        <p id="error" class="error hidden" role="alert"></p>
+
+        <section id="result" class="result hidden">
+          <h2>Translated Audio</h2>
+          <audio id="audio-player" controls></audio>
+          <a id="download-link" class="download" href="#" download>Download</a>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

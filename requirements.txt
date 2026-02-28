@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+mistralai
+elevenlabs
+python-dotenv
+python-multipart
